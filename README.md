@@ -1,10 +1,12 @@
 # lua_queue_freeze
 
 Luanti mod: freezes players in a join queue when the server is full.
+
 Мод для Luanti: замораживает игроков в очереди, когда сервер полон.
 
 Очередь в стиле 2b2t.
 
+A queue in the style of 2b2t.
 ## EN
 
 ### Features
