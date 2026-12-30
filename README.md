@@ -6,7 +6,7 @@ Luanti mod: freezes players in a join queue when the server is full.
 
 ~~*Очередь как на 2b2t*~~
 
-**## EN**
+** EN**
 
 - Players stay connected but frozen (no movement, no `interact`).
 
@@ -16,7 +16,7 @@ Luanti mod: freezes players in a join queue when the server is full.
 
 - Command: `/queue` shows the current queue.
 
-**### Install**
+** Install**
 
 1. Put the mod folder into `mods/`.
 
@@ -24,13 +24,13 @@ Luanti mod: freezes players in a join queue when the server is full.
 
 3. Restart the server.
 
-**### Settings**
+** Settings**
 
 In `init.lua`:
 
 - `max_slots` — max active players (default `30`).
 
-**## RU**
+** RU**
 
 - Игрок остаётся на сервере, но заморожен (не двигается, нет `interact`).
 
@@ -40,7 +40,7 @@ In `init.lua`:
 
 - Команда `/queue` показывает очередь.
 
-**### Установка**
+** Установка**
 
 1. Положи папку мода в `mods/`.
 
@@ -48,7 +48,7 @@ In `init.lua`:
 
 3. Перезапусти сервер.
 
-**### Настройки**
+** Настройки**
 
 В `init.lua`:
 
