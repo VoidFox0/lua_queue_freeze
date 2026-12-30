@@ -11,8 +11,8 @@ local queue = {}
 local frozen = {}
 
 -- Saved data per player / Сохранённые данные по игрокам
-local saved = {}       -- [name] = { armor = ..., pos = ..., hud = ... }
-local hud_ids = {}     -- [name] = id чёрного экрана
+local saved = {}
+local hud_ids = {}
 
 -- Check if player is frozen / Проверка, заморожен ли игрок
 local function is_frozen(name)
@@ -100,7 +100,7 @@ local function freeze_player(player)
     -- Immortal: no damage / Неуязвимость: никакого урона
     player:set_armor_groups({immortal = 1})
 
-    -- Hide world rendering / Скрываем отрисовку мира
+    -- Hide world rendering / Скрываем отрисовку мира (туман через set_sky)
     player:set_sky({
         type = "plain",
         base_color = "#000000",
@@ -108,16 +108,18 @@ local function freeze_player(player)
         sun = false,
         moon = false,
         stars = false,
+        fog = {
+            fog_distance = 0,
+            fog_start = 0,
+            fog_color = "#000000",
+        },
     })
-    player:set_fog({
-        fog_distance = 0,
-        fog_start = 0,
-        fog_color = "#000000",
-    })
-    player:set_clouds({
-        density = 0,
-        color = "#000000",
-    })
+    if player.set_clouds then
+        player:set_clouds({
+            density = 0,
+            color = "#000000",
+        })
+    end
     add_black_screen(player)
 
     -- Force position and velocity every 0.2s / Принудительно держим позицию и скорость каждые 0.2с
@@ -154,8 +156,9 @@ local function unfreeze_player(player)
 
     -- Restore sky, fog, clouds / Возвращаем небо, туман и облака
     player:set_sky({type = "regular"})
-    player:set_fog({})
-    player:set_clouds({})
+    if player.set_clouds then
+        player:set_clouds({})
+    end
 
     remove_black_screen(player)
     saved[name] = nil
@@ -232,7 +235,6 @@ minetest.register_on_leaveplayer(function(player)
     frozen[name] = nil
     hud_ids[name] = nil
     saved[name] = nil
-    -- Delay queue processing slightly so the leaving player is fully gone / Небольшая задержка, чтобы выходящий игрок успел отключиться
     minetest.after(0, process_queue)
 end)
 

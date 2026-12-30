@@ -57,3 +57,7 @@ In `init.lua`:
 ## License
 
 MIT
+
+### AI
+Created with the help of AI
+Сделано с помощью ИИ
