@@ -54,6 +54,6 @@ In `init.lua`:
 
 - `max_slots` — максимум активных игроков (по умолчанию `30`).
 
-**## License**
+## License
 
 MIT
